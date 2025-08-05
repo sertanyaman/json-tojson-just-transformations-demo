@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "TSY.JustTransformationApp": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7220"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "containerRunArguments": "--init",
+      "httpPort": 31145,
+      "useSSL": false
+    }
+  }
+}

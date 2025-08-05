@@ -1,0 +1,10 @@
+﻿@using System.Reflection;
+@{
+    Layout = "_Layout";
+
+    Assembly assembly = Assembly.GetAssembly(typeof(JUST.Transformer));
+
+    System.Reflection.AssemblyInformationalVersionAttribute infoVer = assembly.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>();
+
+    ViewData["JustVer"] = infoVer.InformationalVersion.ToString();
+}

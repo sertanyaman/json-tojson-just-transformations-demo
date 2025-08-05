@@ -1,0 +1,42 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@section Styles {
+    @*<link href="~/css/resizeable.css" rel="stylesheet" />*@
+}
+<form id="conversion" target="_self" method="post" action="/">
+    @Html.AntiForgeryToken()
+    <div class="row gutter gutter-horizontal">
+        <div id="orig" class="col">            
+            <label for="origJson" class="form-label">Source JSON</label>
+            <textarea class="form-control" id="origJson" name="origJson" rows="24" placeholder="Original JSON" aria-label="Original JSON" required>@Model.OrigJson</textarea>
+            <!--<button type="submit" class="btn btn-primary btn-lg btn-block">Transform</button>-->
+        </div>
+        <div id="trans" class="col">            
+            <label for="origJson" class="form-label">Transformer JSON</label>
+            <textarea class="form-control" id="transJson" name="transJson" rows="24" placeholder="Transformer JSON" aria-label="Transformer JSON" required>@Model.TransJson</textarea>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Transform >>></button>
+        </div>
+        <div id="result" class="col">
+            <label for="origJson" class="form-label">Result</label>
+            <textarea class="form-control" id="resultJson" name="resultJson" rows="24" placeholder="Result JSON" aria-label="Result JSON" readonly>@Model.ResultJson</textarea>
+            <div class="custom-control custom-switch input-group-lg">
+                <input class="custom-control-input" type="checkbox" id="prettyPrint" name="prettyPrint" @(Model.PrettyPrint?  "checked" : "") onchange="checkSubmitPrettyPrint()" value="true">
+                <label class="custom-control-label" for="prettyPrint">Pretty print</label>
+            </div>
+        </div>
+    </div>
+</form>
+@section Scripts {
+<script>
+        function checkSubmitPrettyPrint() {
+            if ($("#resultJson").val() !== '') {
+                $("#conversion").submit();
+            }
+        }
+</script>
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.3.5/split.min.js"></script>*@
+}
